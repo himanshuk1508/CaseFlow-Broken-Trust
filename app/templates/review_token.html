@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review Workflow | CaseFlow</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9;
+               color: #172033; margin: 0; }
+        header { background: #172033; color: white; padding: 20px 8%; }
+        main { max-width: 800px; margin: 35px auto; padding: 28px;
+               background: white; border-radius: 12px; }
+        input { width: 100%; box-sizing: border-box; padding: 10px; }
+        button { background: #087e8b; color: white; border: 0;
+                 padding: 10px 16px; cursor: pointer; border-radius: 5px; }
+        .result { background: #eef6f7; padding: 14px; overflow-wrap: anywhere; }
+        .error { background: #fff1f1; padding: 14px; }
+        a { color: #087e8b; }
+    </style>
+</head>
+<body>
+<header>
+    <h2>CaseFlow — Review Workflow</h2>
+    <p>Signed in as {{ session.get("username", "User") }}</p>
+</header>
+<main>
+    <h1>Request Review Token</h1>
+    <p>Generate a token for an authorized evidence-review operation.</p>
+
+    <form method="post">
+        <label for="case_ref">Case reference</label>
+        <input id="case_ref" name="case_ref" value="CF-1042" required>
+        <p><button type="submit">Generate Review Token</button></p>
+    </form>
+
+    {% if token %}
+    <div class="result">
+        <h3>Review token generated</h3>
+        <p><strong>Intended scope:</strong> case-review</p>
+        <p><strong>Case:</strong> CF-1042</p>
+        <p><strong>Token:</strong> <code>{{ token }}</code></p>
+        <p>Workflow reference: <code>approval_queue=CF-1042</code></p>
+        <p><a href="{{ url_for('approval_workflow') }}">Continue to approval workflow</a></p>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <p><a href="{{ url_for('cases') }}">Back to cases</a></p>
+</main>
+</body>
+</html>

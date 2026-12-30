@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Evidence Manifest | CaseFlow</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9;
+               color: #172033; margin: 0; }
+        header { background: #172033; color: white; padding: 20px 8%; }
+        main { max-width: 850px; margin: 35px auto; padding: 28px;
+               background: white; border-radius: 12px; }
+        textarea { width: 100%; min-height: 180px; box-sizing: border-box;
+                    padding: 12px; font-family: monospace; }
+        button { background: #087e8b; color: white; border: 0;
+                 padding: 10px 16px; cursor: pointer; border-radius: 5px; }
+        .result { background: #eef6f7; padding: 14px; margin-top: 20px;
+                  overflow-wrap: anywhere; }
+        .error { background: #fff1f1; padding: 14px; margin-top: 20px; }
+        a { color: #087e8b; }
+    </style>
+</head>
+<body>
+<header>
+    <h2>CaseFlow — Evidence Services</h2>
+    <p>Signed in as {{ session.get("username", "User") }}</p>
+</header>
+<main>
+    <h1>Evidence Manifest Preview</h1>
+    <p>Submit a JSON manifest for a routine evidence review.</p>
+
+    <form method="post">
+        <label for="manifest">Manifest JSON</label>
+        <textarea id="manifest" name="manifest" required>{{ raw }}</textarea>
+        <p><button type="submit">Preview Manifest</button></p>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <strong>{{ result.status }}</strong>
+        <p>{{ result.message }}</p>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <p><a href="{{ url_for('cases') }}">Back to cases</a></p>
+</main>
+</body>
+</html>

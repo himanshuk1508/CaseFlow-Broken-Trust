@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Approval Queue | CaseFlow</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9;
+               color: #172033; margin: 0; }
+        header { background: #172033; color: white; padding: 20px 8%; }
+        main { max-width: 800px; margin: 35px auto; padding: 28px;
+               background: white; border-radius: 12px; }
+        input { width: 100%; box-sizing: border-box; padding: 10px; }
+        button { background: #087e8b; color: white; border: 0;
+                 padding: 10px 16px; cursor: pointer; border-radius: 5px; }
+        .result { background: #eef6f7; padding: 14px; overflow-wrap: anywhere; }
+        .error { background: #fff1f1; padding: 14px; }
+        a { color: #087e8b; }
+    </style>
+</head>
+<body>
+<header>
+    <h2>CaseFlow — Approval Queue</h2>
+    <p>Case CF-1042 · Approval Required</p>
+</header>
+<main>
+    <h1>Review Token Verification</h1>
+    <p>Submit a token associated with this case to continue.</p>
+
+    <form method="post">
+        <label for="token">Review token</label>
+        <input id="token" name="token" required autocomplete="off">
+        <p><button type="submit">Verify Token</button></p>
+    </form>
+
+    {% if success %}
+    <div class="result">
+        <h3>Token accepted</h3>
+        <p>The approval workflow accepted the submitted token.</p>
+        <p>Next workflow: <strong>Privileged Approval Review</strong></p>
+        <p>Workflow reference: <code>CF-1042</code></p>
+        <form method="post" action="{{ url_for('complete_approval_route') }}">
+            <input type="hidden" name="token" value="{{ request.form.get('token', '') }}">
+            <button type="submit">Process Approval</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <p><a href="{{ url_for('review_token') }}">Return to review-token page</a></p>
+    <p><a href="{{ url_for('cases') }}">Back to cases</a></p>
+</main>
+</body>
+</html>

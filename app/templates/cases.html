@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CaseFlow | Investigation Cases</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172033;
+            margin: 0;
+        }
+        header {
+            background: #172033;
+            color: white;
+            padding: 22px 8%;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        main {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 24px;
+        }
+        article {
+            background: white;
+            padding: 20px;
+            margin: 16px 0;
+            border-radius: 10px;
+        }
+        .status {
+            color: #087e8b;
+            font-weight: bold;
+        }
+        a { color: #087e8b; }
+        .case-title {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        button {
+            background: #087e8b;
+            color: white;
+            border: 0;
+            padding: 10px 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="topbar">
+            <div>
+                <h2>CaseFlow</h2>
+                <div>Investigation Case Registry</div>
+            </div>
+            <div>
+                <span>{{ session.get("username", "User") }}
+                    ({{ session.get("role", "unknown") }})</span>
+                <form method="post" action="{{ url_for('logout') }}"
+                      style="display:inline; margin-left:12px">
+                    <button type="submit">Logout</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <h1>Investigation Cases</h1>
+        <p>Internal records for authorized case reviewers.</p>
+
+        {% for case in cases %}
+        <article>
+            <h2>
+                <a class="case-title"
+                   href="{{ url_for('case_detail', case_id=case.id) }}">
+                    {{ case.title }}
+                </a>
+            </h2>
+            <p><strong>Case ID:</strong>
+                CF-{{ "%04d" | format(case.id) }}</p>
+            <p><strong>Department:</strong> {{ case.department }}</p>
+            <p class="status">{{ case.status }}</p>
+            <p>{{ case.summary }}</p>
+        </article>
+        {% endfor %}
+
+        <a href="/">Back to home</a>
+    </main>
+</body>
+</html>
+
